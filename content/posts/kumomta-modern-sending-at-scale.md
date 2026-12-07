@@ -1,6 +1,6 @@
 +++
 title = "KumoMTA on the corporate edge: sending external mail"
-date = 2025-06-16T00:00:00Z
+date = 2026-12-10T00:00:00Z
 draft = true
 tags = ["kumomta", "lua", "smtp", "bounces", "dkim", "dmarc", "week-20"]
 categories = ["Modern Solutions"]
@@ -9,15 +9,15 @@ description = "KumoMTA as a send-only edge MTA, accepting from outside only non-
 
 ## Why KumoMTA for sending, and who it is built for
 
-- Design choice: KumoMTA only sends. It is not the MX for mailboxes and does no inbound filtering.
+- Design choice: KumoMTA only sends. It is not the MX for mailboxes and does not inbound filtering.
 - The one exception: reports about mail it has sent (non-delivery reports and similar), relayed to internal servers.
 - Say it early: the FAQ [Who is KumoMTA for?](https://docs.kumomta.com/faq/who_is_kumomta_for/) sends those below about 1 million messages per month to a more general-purpose MTA.
-- Licence is Apache 2.0 ([preface](https://docs.kumomta.com/userguide/general/preface/)).
+- License is Apache 2.0 ([preface](https://docs.kumomta.com/userguide/general/preface/)).
 - Documented minimum is 4 CPU cores, 4 GB RAM and 20 GB of storage ([hardware](https://docs.kumomta.com/userguide/installation/hardware/)).
 
 ## Everything is Lua policy
 
-- No configuration directives: behaviour is written as event handlers in `init.lua`, with TOML helper files.
+- No configuration directives: behavior is written as event handlers in `init.lua`, with TOML helper files.
 - Python fits around it: SMTP test client (`smtplib`) and reading the JSON logs.
 
 ## Topology
